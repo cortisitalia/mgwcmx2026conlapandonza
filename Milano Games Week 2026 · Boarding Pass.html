@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Milano Games Week 2026 · Boarding Pass</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eef8ff;--card:#fff;--ink:#0b2a45;--mute:#5b7690;--az:#1aa7ec;--az2:#0077c2;--soft:#dff2fd;--line:#bfe1f6;--warn:#b45309;--warnbg:#fff4df}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#07192a;--card:#0e2840;--ink:#eaf6ff;--mute:#9bb8d0;--soft:#12395a;--line:#1d4d75;--warnbg:#3a2a0c;--warn:#fbbf6a}}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Poppins","Segoe UI",system-ui,sans-serif;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#fff;z-index:30}
+header{position:relative;overflow:hidden;text-align:center;color:#fff;padding:3rem 1rem 5rem;background:linear-gradient(180deg,#0077c2,#1aa7ec 60%,#8fd3f7)}
+header h1{margin:.4rem 0;font-size:clamp(1.9rem,7vw,3.2rem);position:relative;z-index:2;text-shadow:0 3px 10px rgba(0,60,110,.3)}
+header p{margin:.2rem 0;position:relative;z-index:2}
+.pill{display:inline-block;background:#fff;color:var(--az2);font-weight:700;border-radius:99px;padding:.25rem .9rem;font-size:.85rem;position:relative;z-index:2}
+.cloud{position:absolute;background:#fff;border-radius:99px;opacity:.85;animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:50%;height:160%;left:15%;top:-70%}
+.cloud::after{width:38%;height:130%;right:15%;top:-45%}
+@keyframes drift{from{transform:translateX(-160px)}to{transform:translateX(calc(100vw + 160px))}}
+.plane{position:absolute;top:42%;left:0;font-size:2.6rem;z-index:1;animation:fly 9s linear infinite;filter:drop-shadow(0 6px 6px rgba(0,50,100,.3))}
+.trail{position:absolute;top:calc(42% + 1.5rem);left:0;right:0;border-top:3px dashed rgba(255,255,255,.55);z-index:0}
+@keyframes fly{from{transform:translate(-80px,20px) rotate(-8deg)}50%{transform:translate(50vw,-18px) rotate(-3deg)}to{transform:translate(calc(100vw + 80px),20px) rotate(-8deg)}}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:40px;background:var(--bg);clip-path:ellipse(60% 100% at 50% 100%)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#fff;display:flex;gap:.4rem;overflow-x:auto;padding:.55rem .7rem .7rem;box-shadow:0 3px 10px rgba(0,119,194,.18)}
+nav a{white-space:nowrap;text-decoration:none;color:var(--az2);font-weight:600;font-size:.88rem;padding:.4rem .85rem;border-radius:99px;background:#e8f6ff;transition:.2s}
+nav a:hover,nav a.on{background:var(--az);color:#fff;transform:translateY(-2px)}
+nav a.map{background:var(--az2);color:#fff}
+#bar{position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--soft)}
+#fill{height:100%;width:0;background:var(--az)}
+#mini{position:absolute;bottom:-4px;left:0;font-size:1rem;transform:translateX(-50%)}
+main{max-width:900px;margin:0 auto;padding:1rem}
+section{scroll-margin-top:5rem;margin:2.2rem 0}
+h2{display:flex;align-items:center;gap:.6rem;color:var(--az2);margin-bottom:.4rem}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h2{color:var(--az)}}
+.flight{font-size:.78rem;letter-spacing:.12em;color:var(--mute);font-weight:600;margin:0 0 .6rem}
+.ev{display:flex;background:var(--card);border-radius:14px;margin:.8rem 0;box-shadow:0 4px 14px rgba(0,119,194,.12);position:relative;overflow:hidden;opacity:0;transform:translateY(18px);transition:.5s}
+.ev.in{opacity:1;transform:none}
+.ev:hover{transform:translateY(-3px) scale(1.01);box-shadow:0 8px 20px rgba(0,119,194,.22)}
+.stub{background:linear-gradient(160deg,var(--az),var(--az2));color:#fff;padding:.8rem .9rem;min-width:6.4rem;text-align:center;display:flex;flex-direction:column;justify-content:center;position:relative}
+.stub b{font-size:1.15rem}
+.stub small{opacity:.9}
+.stub::after{content:"";position:absolute;right:-1px;top:0;bottom:0;border-right:3px dotted var(--card)}
+.ev::before,.ev::after{content:"";position:absolute;left:5.4rem;width:16px;height:16px;border-radius:50%;background:var(--bg);z-index:2}
+.ev::before{top:-8px}.ev::after{bottom:-8px}
+.body{padding:.7rem 1rem}
+.n{font-weight:700}
+.w{color:var(--mute);font-size:.88rem}
+.warn{display:inline-block;margin-top:.3rem;background:var(--warnbg);color:var(--warn);border-radius:6px;padding:0 .45rem;font-size:.78rem;font-weight:600}
+.btn{display:inline-block;background:var(--az2);color:#fff;text-decoration:none;font-weight:700;padding:.8rem 1.4rem;border-radius:99px;box-shadow:0 3px 10px rgba(0,119,194,.3);transition:.2s}
+.btn:hover{background:var(--az);transform:translateY(-2px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:.9rem;margin-top:1rem}
+.card{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(0,119,194,.12)}
+.card h3{margin:0;padding:.6rem 1rem;color:#fff;background:linear-gradient(90deg,var(--az2),var(--az));display:flex;justify-content:space-between}
+.card ul{margin:0;padding:.4rem 1rem .6rem;list-style:none}
+.card li{padding:.35rem 0;border-top:1px dashed var(--line);font-size:.92rem}
+.card li:first-child{border-top:0}
+.card b{color:var(--az2)}
+.chk label{display:flex;gap:.6rem;align-items:center;background:var(--card);border-radius:12px;padding:.6rem .9rem;margin:.45rem 0;cursor:pointer;box-shadow:0 2px 8px rgba(0,119,194,.1);transition:.2s}
+.chk label:hover{transform:translateX(4px)}
+.chk input{width:1.2rem;height:1.2rem;accent-color:var(--az2)}
+.chk input:checked+span{text-decoration:line-through;color:var(--mute)}
+footer{text-align:center;color:var(--mute);padding:1.5rem 1rem 2.5rem;font-size:.9rem}
+@media (max-width:480px){.stub{min-width:5.2rem}.ev::before,.ev::after{left:4.2rem}}
+@media (prefers-reduced-motion:reduce){.cloud,.plane{animation:none}.ev{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="cloud" style="width:110px;height:30px;top:14%;animation-duration:38s"></div>
+  <div class="cloud" style="width:160px;height:40px;top:62%;animation-duration:55s;animation-delay:-20s"></div>
+  <div class="cloud" style="width:90px;height:24px;top:30%;animation-duration:46s;animation-delay:-35s"></div>
+  <div class="trail"></div><div class="plane">✈️</div>
+  <span class="pill">27 · 28 · 29 NOVEMBRE 2026</span>
+  <h1>Milano Games Week</h1>
+  <p>Boarding pass · Fiera Milano Rho 🎮</p>
+</header>
+<nav id="nav">
+  <a href="#venerdi">✈ Venerdì</a><a href="#sabato">✈ Sabato</a><a href="#domenica">✈ Domenica</a>
+  <a href="#extra">⭐ Da vedere</a><a href="#stand">🏬 Stand</a><a href="#lista">🎒 Lista</a>
+  <a class="map" href="https://mgwcmx.fieramilano.it/page/mapbox" target="_blank" rel="noopener">🗺️ Mappa</a>
+  <div id="bar"><div id="fill"></div><span id="mini">✈️</span></div>
+</nav>
+<main>
+  <section id="venerdi"><h2>🛫 Venerdì 27 novembre</h2><p class="flight">VOLO MGW-27 · PARTENZE</p><div id="d-ven"></div></section>
+  <section id="sabato"><h2>🛫 Sabato 28 novembre</h2><p class="flight">VOLO MGW-28 · PARTENZE</p><div id="d-sab"></div></section>
+  <section id="domenica"><h2>🛫 Domenica 29 novembre</h2><p class="flight">VOLO MGW-29 · PARTENZE</p><div id="d-dom"></div></section>
+  <section id="extra"><h2>⭐ Da vedere (senza orario)</h2><p class="flight">VOLI CON ORARIO DA CONFERMARE</p><div id="ex"></div></section>
+  <section id="stand"><h2>🏬 Gate: stand per padiglione</h2>
+    <p><a class="btn" href="https://mgwcmx.fieramilano.it/page/mapbox" target="_blank" rel="noopener">🗺️ Apri la mappa ufficiale</a></p>
+    <div class="grid" id="st"></div></section>
+  <section id="lista"><h2>🎒 Bagaglio a mano</h2><div class="chk" id="ls"></div></section>
+</main>
+<footer>Buon volo, equipaggio! ✈️💙<br>Controlla sempre gli orari ufficiali</footer>
+<script>
+var P22="Padiglione 22",P24="Padiglione 24",P11="Padiglione 11";
+var EV={
+ven:[["13:00","13:45","Baldur’s Gate 3","Central Stage",P22],
+["14:00","14:45","La ciurma è arrivata! Emily Rudd &amp; Taz Skylar live","Central Stage",P22],
+["16:30","18:30","Lollo + Favij","",P24]],
+sab:[["10:00","10:45","Meet Poldo","Level Stage",P22],
+["11:00","13:00","Fartade (orario indicativo 11/13)","Stand Starshop C01-D04",P11],
+["12:30","13:15","Resident Evil Requiem","Central Stage",P22],
+["14:30","15:15","Kings League","Central Stage",P22],
+["14:30","","S7ormy","Stand Philips",""],
+["15:00","17:00","Melagodo","",P24],
+["16:00","18:30","Meet &amp; Greet con Lollo Lacustre","PG Arena",P24],
+["17:00","18:00","Babbalucy","Area 1",P24],
+["17:00","18:00","Ricky my baby","Area 2",P24],
+["18:15","19:00","Kurolily &amp; BLUR","Central Stage",P22]],
+dom:[["10:00","10:45","Meet La Sedia a 2 gambe","Level Stage",P22],
+["13:30","14:15","Trevor GTA V","Central Stage",P22]]};
+function mins(t){var a=t.split(":");return +a[0]*60+ +a[1];}
+function render(id,list){
+  list.sort(function(a,b){return mins(a[0])-mins(b[0]);});
+  var h="";
+  list.forEach(function(e,i){
+    var s=mins(e[0]),en=e[1]?mins(e[1]):s+30,over=[];
+    list.forEach(function(o,j){if(i==j)return;var os=mins(o[0]),oe=o[1]?mins(o[1]):os+30;
+      if(s<oe&&os<en)over.push(o[2].replace(/&amp;/g,"&"));});
+    h+='<div class="ev"><div class="stub"><small>DECOLLO</small><b>'+e[0]+'</b>'+(e[1]?'<small>→ '+e[1]+'</small>':'')+'</div><div class="body"><div class="n">'+e[2]+'</div><div class="w">'+
+    [e[3],e[4]].filter(Boolean).join(" · ")+'</div>'+(over.length?'<span class="warn">⚠ in contemporanea con: '+over.join(", ")+'</span>':'')+'</div></div>';
+  });
+  document.getElementById(id).innerHTML=h;
+}
+render("d-ven",EV.ven);render("d-sab",EV.sab);render("d-dom",EV.dom);
+var EX=[["Dario Moccia","Padiglione 11 · Stand E01 – G10","Giorno/orario non indicato"],
+["Creators World · aNc Media","Blur, manuuxo (forse)","Giorno/orario non indicato"],
+["Billybella","Sabato · Stand Gillette · "+P24,"Orario da definire"],
+["China Pavilion · creatività digitale cinese",P22+" · Stand A11 – C20","27 – 29 novembre"],
+["Release the Creatures: Dinosaurs",P11+" · Stand E01 – G10 (accanto a Dario Moccia)","27 – 29 novembre"],
+["Vinile di GTA VI","Stand DNSTY · "+P22,"Tutti i giorni"]];
+document.getElementById("ex").innerHTML=EX.map(function(e){return '<div class="ev"><div class="stub"><small>GATE</small><b>⭐</b></div><div class="body"><div class="n">'+e[0]+'</div><div class="w">'+e[1]+' · '+e[2]+'</div></div></div>';}).join("");
+var ST=[["Padiglione 9",[["Taverna Medioevale","H05 L02"],["Funside","L23"],["Gigaciao","H21"]]],
+["Padiglione 11",[["J-POP Manga &amp; Edizioni BD – Toshokan","A09 B12"],["Star Shop","C01 D04"],["Jundo","E02"],["Federicstore / DNACards","E19 F20"],["Il Covo del Nerd","G31 H34"],["Starshop Ragusa &amp; Danystore","R26"],["Doctor Who Italian Fan Club","S26"],["Dario Moccia / Dinosaurs","E01 G10"]]],
+["Padiglione 22",[["Central Stage","H11 H29 M12 M30"],["Level Stage","C27 E30"],["Arkadia Media Agency – Nara Studio","N02 N09 T01 T09"],["China Pavilion","A11 C20"],["DNSTY (vinile GTA VI)","—"]]],
+["Padiglione 24",[["Bandai Namco","A29 B26"],["Umbrella Italian Division","T01 T29 Z02 Z30"],["PG Arena","—"],["Stand Gillette","—"]]]];
+document.getElementById("st").innerHTML=ST.map(function(p){return '<div class="card"><h3><span>'+p[0]+'</span><span>🛬</span></h3><ul>'+p[1].map(function(s){return '<li>'+s[0]+' <b>'+s[1]+'</b></li>';}).join("")+'</ul></div>';}).join("");
+var LS=["Powerbank + caricatori","Ombrello","Occhiali per Mao","Quaderni per autografi + penne + cosine trasparenti documenti","Chan per Lollo","Cibo","Tote bag"];
+var saved={};try{saved=JSON.parse(localStorage.getItem("mgw-ls")||"{}");}catch(e){}
+var ls=document.getElementById("ls");
+ls.innerHTML=LS.map(function(x,i){return '<label><input type="checkbox" data-i="'+i+'"'+(saved[i]?' checked':'')+'><span>'+x+'</span></label>';}).join("");
+ls.addEventListener("change",function(e){saved[e.target.dataset.i]=e.target.checked;try{localStorage.setItem("mgw-ls",JSON.stringify(saved));}catch(x){}});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.1});
+document.querySelectorAll(".ev").forEach(function(el){io.observe(el);});
+var fill=document.getElementById("fill"),mini=document.getElementById("mini");
+addEventListener("scroll",function(){var m=document.documentElement.scrollHeight-innerHeight,p=m>0?scrollY/m*100:0;fill.style.width=p+"%";mini.style.left=p+"%";},{passive:true});
+</script>
+</body>
+</html>
